@@ -21,8 +21,18 @@ function toBigIntLE(buf) {
 }
 
 function toBufferBE(num, width) {
-  const hex = BigInt(num).toString(16);
-  return Buffer.from(hex.padStart(width * 2, '0').slice(-width * 2), 'hex');
+  // Buffer.alloc validates width exactly like the native addon's allocation
+  // did (RangeError for negatives, TypeError for non-numbers, floor for
+  // fractions). Width 0 returns an empty buffer; the native addon aborted the
+  // whole process there.
+  const out = Buffer.alloc(width);
+  if (out.length === 0) return out;
+  let n = BigInt(num);
+  // Like the native addon, the sign is dropped and the magnitude is written.
+  if (n < BigInt(0)) n = -n;
+  const hex = n.toString(16).padStart(out.length * 2, '0').slice(-out.length * 2);
+  out.write(hex, 'hex');
+  return out;
 }
 
 function toBufferLE(num, width) {
