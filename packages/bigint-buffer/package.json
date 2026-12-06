@@ -1,0 +1,13 @@
+{
+  "name": "bigint-buffer",
+  "version": "1.1.6",
+  "private": true,
+  "description": "Pure JavaScript drop-in for the bigint-buffer API. Replaces the unpatched native addon (GHSA-3gc7-fjrx-p6mg) that @solana/buffer-layout-utils depends on.",
+  "license": "Apache-2.0",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": ["index.js", "index.d.ts"],
+  "scripts": {
+    "test": "node --test"
+  }
+}

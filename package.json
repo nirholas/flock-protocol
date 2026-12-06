@@ -11,5 +11,11 @@
     "program:test": "cd program && touch src/lib.rs && cargo build-sbf --arch v1 && cargo test",
     "keeper": "pnpm --filter @flock/keeper start",
     "deploy": "node scripts/deploy.mjs"
+  },
+  "pnpm": {
+    "overrides": {
+      "bigint-buffer": "workspace:*",
+      "jayson": "^5.1.0"
+    }
   }
 }
