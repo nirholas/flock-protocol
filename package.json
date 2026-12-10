@@ -2,7 +2,7 @@
   "name": "flock-protocol",
   "private": true,
   "version": "0.1.0",
-  "description": "Index engine for the Flock index cooperative on Solana",
+  "description": "Flock Protocol: Solana index engine with in-kind issuance and Dutch-auction rebalancing, plus SDK, CLI and keeper",
   "packageManager": "pnpm@10.32.1",
   "scripts": {
     "build": "pnpm -r build",
@@ -17,5 +17,24 @@
       "bigint-buffer": "workspace:*",
       "jayson": "^5.1.0"
     }
-  }
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/nirholas/flock-protocol#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nirholas/flock-protocol.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nirholas/flock-protocol/issues"
+  },
+  "keywords": [
+    "solana",
+    "index-fund",
+    "defi",
+    "rust",
+    "dutch-auction",
+    "rebalancing",
+    "spl-token",
+    "in-kind-issuance"
+  ]
 }

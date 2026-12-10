@@ -1,7 +1,8 @@
-# Flock
+# Flock Protocol
 
-**An index cooperative on Solana.** One program that turns a published methodology into a token
-anyone can hold, issue, redeem and rebalance, with no privileged party able to touch the assets.
+Flock Protocol is a native Rust Solana program, with a TypeScript SDK, a CLI and a keeper bot, that turns a published methodology into an index token anyone can issue, redeem and rebalance. Issuance and redemption are in kind, rebalancing is a Dutch auction, and no manager or deployer can move the fund's assets.
+
+It is an index cooperative on Solana: one program, many index tokens. Unaudited and not deployed to a public cluster yet (see [Status](#status)).
 
 The beachhead products are two indexes:
 
@@ -98,7 +99,39 @@ session ran, so four tokens redeemed for slightly less than four tokens' worth o
 4. [docs/integrating.md](docs/integrating.md) - the SDK
 5. [docs/security.md](docs/security.md) - what a compromised key gets you
 
-MIT.
+## FAQ
+
+### What is Flock Protocol?
+
+A Solana program (`flock_index`, native Rust, no Anchor) that holds a basket of SPL tokens in vaults and issues one index token against it. It ships with `@flock/sdk`, the `flock` CLI and `flock-keeper`. The two indexes built on it are the Flock DeFi Index and the Flock Meme Index, linked above.
+
+### How do I issue or redeem an index token?
+
+You deliver every component of the basket to issue and receive every component back to redeem, in the proportions the vaults currently hold. Nothing is sold, so there is no slippage and no need for a liquid market in the index token. With the CLI: `flock issue <indexMint> 10` and `flock redeem <indexMint> 4`. A quote in the SDK is `client.quoteIssue(snapshot, amount)`.
+
+### Can the manager trade the fund's assets?
+
+No. The program has no instruction for it. A manager can add components before the index is sealed, propose a rebalance behind a timelock, and pause. Fees are set by the governor, inside hard caps of 5% a year streaming and 1% each way for issue and redeem. See [docs/security.md](docs/security.md).
+
+### How does rebalancing work?
+
+The manager publishes target units and reference prices. After the `rebalanceDelay` (never under 300 seconds) a Dutch auction opens and the premium decays linearly between two bounds. Any bidder can fill, but a bid must take only a component held above target, pay in one held below its cap, and leave NAV at or above the floor the proposal committed to. See [docs/auctions.md](docs/auctions.md).
+
+### Can I redeem while the index is paused?
+
+Yes. A pause stops issuance and bidding. Redemption stays open, and only the governor can resume.
+
+### Is it audited, and is it deployed?
+
+No on both counts. The repository is unaudited and `deployments/` is empty; every app reads the program id from `FLOCK_PROGRAM_ID` or `--program-id`. The 24 program tests run the real compiled `flock_index.so` in a real SVM with the real SPL token program. Read [docs/security.md](docs/security.md) first.
+
+### How do I run the tests?
+
+`pnpm install`, then `pnpm program:test` for the program (needs the Solana `cargo build-sbf` toolchain) and `pnpm -r build && pnpm -r test` for the SDK, CLI and keeper. `FLOCK_LIVE=1 pnpm test` in `packages/sdk` also hits the live Jupiter price endpoints.
+
+### What license is it under?
+
+MIT, as declared in `Cargo.toml` and the package manifests. The repository does not yet contain a `LICENSE` file.
 
 ## Star History
 
