@@ -1,0 +1,44 @@
+# Flock Protocol
+
+> A native Rust Solana program, with a TypeScript SDK, a CLI and a keeper bot, that turns a published methodology into an index token anyone can issue, redeem and rebalance. Issuance and redemption are in kind, rebalancing is a Dutch auction, and no manager or deployer can move the fund's assets.
+
+Flock Protocol is one program (`flock_index`, no Anchor) for many index tokens. It is unaudited and not deployed to a public cluster: `deployments/` is empty and every app reads the program id from `FLOCK_PROGRAM_ID` or `--program-id`. It ships with `@flock/sdk`, the `flock` CLI and `flock-keeper`. The Flock DeFi Index and Flock Meme Index are built on it. The project declares MIT in Cargo.toml and the package manifests but has no LICENSE file yet.
+
+## Run it
+
+Packages are not published to npm; work from a clone.
+
+- `pnpm install`
+- `pnpm program:test`: build and test the program (needs the Solana `cargo build-sbf` toolchain)
+- `pnpm -r build && pnpm -r test`: SDK, CLI and keeper
+- `pnpm deploy -- --cluster devnet`: build and deploy the program, recording the id in `deployments/<cluster>.json`
+
+## Docs
+
+- [README](https://github.com/nirholas/flock-protocol/blob/HEAD/README.md): overview, getting started and FAQ
+- [Why this design](https://github.com/nirholas/flock-protocol/blob/HEAD/README.md#why-this-design)
+- [Layout](https://github.com/nirholas/flock-protocol/blob/HEAD/README.md#layout)
+- [Getting started](https://github.com/nirholas/flock-protocol/blob/HEAD/README.md#getting-started)
+- [Status](https://github.com/nirholas/flock-protocol/blob/HEAD/README.md#status)
+- [Reading order](https://github.com/nirholas/flock-protocol/blob/HEAD/README.md#reading-order)
+- [FAQ](https://github.com/nirholas/flock-protocol/blob/HEAD/README.md#faq)
+- [How a Flock index works](https://github.com/nirholas/flock-protocol/blob/HEAD/docs/architecture.md): the account, the invariant, the fees
+- [Rebalancing by auction](https://github.com/nirholas/flock-protocol/blob/HEAD/docs/auctions.md): how a rebalance clears, with a worked example
+- [Launching an index](https://github.com/nirholas/flock-protocol/blob/HEAD/docs/launching-an-index.md): methodology to live token
+- [Integrating](https://github.com/nirholas/flock-protocol/blob/HEAD/docs/integrating.md): the SDK
+- [Trust model](https://github.com/nirholas/flock-protocol/blob/HEAD/docs/security.md): what a compromised key gets you
+- [flock-index program](https://github.com/nirholas/flock-protocol/blob/HEAD/program/README.md): the Solana program and its build toolchain
+- [@flock/sdk](https://github.com/nirholas/flock-protocol/blob/HEAD/packages/sdk/README.md): PDAs, instruction builders, account decoding, index math, prices
+- [flock CLI](https://github.com/nirholas/flock-protocol/blob/HEAD/apps/cli/README.md): create, inspect, issue, redeem, propose, bid
+- [flock-keeper](https://github.com/nirholas/flock-protocol/blob/HEAD/apps/keeper/README.md): accrues fees, closes expired auctions, bids the profitable ones
+- [Skill](https://github.com/nirholas/flock-protocol/blob/HEAD/plugins/flock-protocol/skills/flock-protocol/SKILL.md): Claude Code plugin skill
+- [AGENTS.md](https://github.com/nirholas/flock-protocol/blob/HEAD/AGENTS.md): guidance for coding agents
+
+## Project
+
+- [Source](https://github.com/nirholas/flock-protocol)
+- [Issues](https://github.com/nirholas/flock-protocol/issues)
+- [Discussions](https://github.com/nirholas/flock-protocol/discussions)
+- [flock-defi-index](https://github.com/nirholas/flock-defi-index): the Flock DeFi Index (FDI)
+- [flock-meme-index](https://github.com/nirholas/flock-meme-index): the Flock Meme Index (FMI)
+- [All repositories by nirholas](https://github.com/nirholas/nirholas#readme)
