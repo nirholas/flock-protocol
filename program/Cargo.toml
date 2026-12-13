@@ -15,7 +15,7 @@ no-entrypoint = []
 test-sbf = []
 
 [dependencies]
-solana-program = "2"
+solana-program = "6"
 spl-token = { version = "7", features = ["no-entrypoint"] }
 borsh = "1"
 bytemuck = { version = "1.25.2", features = ["derive"] }
