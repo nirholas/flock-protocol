@@ -24,7 +24,7 @@ bytemuck = { version = "1.25.2", features = ["derive"] }
 litesvm = "0.6"
 serde_json = "1.0.151"
 solana-sdk = "2"
-spl-associated-token-account = { version = "6", features = ["no-entrypoint"] }
+spl-associated-token-account = { version = "8", features = ["no-entrypoint"] }
 
 [lints.rust]
 # `entrypoint!` expands to cfg checks for `target_os = "solana"` and the loader's optional
