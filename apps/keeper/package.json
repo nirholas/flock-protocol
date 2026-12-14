@@ -16,7 +16,7 @@
   "dependencies": {
     "@flock/sdk": "workspace:*",
     "@solana/spl-token": "^0.4.9",
-    "@solana/web3.js": "^1.98.0"
+    "@solana/web3.js": "^3.2.1"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
